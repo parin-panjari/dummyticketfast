@@ -115,6 +115,14 @@ const sendOtpEmail = async (to, otp) => {
   return sendMail({ to, subject: "Your DummyFlight admin login code", text, html });
 };
 
+const sendCustomerOtpEmail = async (to, otp) => {
+  const code = String(otp);
+  const minutes = config.otp.expMinutes;
+  const text = `DummyTicketFast sign-in code\n\nYour verification code is ${code}. It expires in ${minutes} minutes. If you did not request it, ignore this email.`;
+  const html = `<!doctype html><html><body style="margin:0;padding:32px;background:#f3f7fb;font-family:Arial,sans-serif;color:#102a43"><table role="presentation" style="max-width:480px;margin:auto;background:#fff;border:1px solid #dce5ef;border-radius:16px;padding:32px"><tr><td><strong style="font-size:22px">DummyTicket<span style="color:#2674e8">Fast</span></strong><h1 style="font-size:22px;margin:28px 0 8px">Your sign-in code</h1><p style="color:#52667d;line-height:1.6">Enter this code to sign in or finish creating your account.</p><p style="margin:24px 0;padding:18px;text-align:center;background:#f1f6ff;border-radius:12px;font-size:34px;font-weight:bold;letter-spacing:10px;color:#102a43">${code}</p><p style="font-size:13px;color:#718096">This code expires in ${minutes} minutes. If you did not request it, you can ignore this email.</p></td></tr></table></body></html>`;
+  return sendMail({ to, subject: "Your DummyTicketFast sign-in code", text, html });
+};
+
 /**
  * HTML & Plaintext Email Template for Customer Flight Booking Confirmation.
  */
@@ -381,5 +389,6 @@ const sendBookingConfirmationEmail = async (booking) => {
 module.exports = {
   sendMail,
   sendOtpEmail,
+  sendCustomerOtpEmail,
   sendBookingConfirmationEmail,
 };

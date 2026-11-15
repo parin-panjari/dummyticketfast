@@ -8,6 +8,8 @@ import Checkout from "@pages/flights/Checkout";
 import BookingDetails from "@pages/flights/BookingDetails";
 import VerifyBooking from "@pages/flights/VerifyBooking";
 import MyBookings from "@pages/customer/MyBookings";
+import CustomerAuth from "@pages/customer/CustomerAuth";
+import ProtectedCustomerRoute from "@components/customer/ProtectedCustomerRoute";
 import NotFound from "@pages/NotFound";
 import GuidesIndex from "@pages/Guides";
 import GuideArticle from "@pages/Guides/GuideArticle";
@@ -87,7 +89,10 @@ export default function App() {
               <Route path="/booking/:identifier" element={<BookingDetails />} />
               <Route path="/verify-booking" element={<VerifyBooking />} />
               <Route path="/booking/verify" element={<VerifyBooking />} />
-              <Route path="/my-bookings" element={<MyBookings />} />
+              <Route path="/login" element={<CustomerAuth />} />
+              <Route path="/register" element={<CustomerAuth />} />
+              <Route path="/account" element={<ProtectedCustomerRoute><MyBookings /></ProtectedCustomerRoute>} />
+              <Route path="/my-bookings" element={<ProtectedCustomerRoute><MyBookings /></ProtectedCustomerRoute>} />
             </Route>
 
           {/* Admin */}

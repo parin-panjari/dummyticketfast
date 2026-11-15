@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getBookingDetails, downloadBookingPdf } from "@services/flights";
+import { useCustomerAuth } from "@context/CustomerAuthContext";
+import { getBookingDetails } from "@services/flights";
+import { downloadCustomerBookingDocument } from "@services/customer";
 import { formatCurrencyAmount } from "@context/CurrencyContext";
 import { trackAnalyticsEventOnce } from "../../analytics";
 
 export default function BookingDetails() {
+  const { isAuthenticated } = useCustomerAuth();
   const { identifier } = useParams();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -70,7 +73,7 @@ export default function BookingDetails() {
     const target = booking?.pnr || booking?.bookingReference || identifier;
     try {
       setDownloadingPdf(true);
-      await downloadBookingPdf(target);
+      await downloadCustomerBookingDocument(target);
     } catch (err) {
       console.error("PDF download failed:", err);
       alert(err?.message || "Could not download ticket PDF.");
@@ -158,7 +161,11 @@ export default function BookingDetails() {
               </div>
             </div>
 
-            <button
+            {!isAuthenticated && isPaid ? (
+              <Link to={`/login?returnTo=${encodeURIComponent("/my-bookings")}`} className="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-blue-600 px-5 py-4 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700">
+                Sign in to download your document
+              </Link>
+            ) : <button
               type="button"
               disabled={downloadingPdf || !isPaid}
               onClick={handleDownloadPdf}
@@ -174,7 +181,7 @@ export default function BookingDetails() {
                 </svg>
               )}
               {downloadingPdf ? "Preparing your itinerary…" : "Download itinerary PDF"}
-            </button>
+            </button>}
           </div>
         </div>
       </div>

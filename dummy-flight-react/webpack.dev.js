@@ -33,7 +33,7 @@ module.exports = merge(common, {
         context: ["/api"],
         // Match the backend's explicit IPv4 loopback bind. On some systems,
         // `localhost` resolves to ::1 while the API listens only on 127.0.0.1.
-        target: "http://127.0.0.1:5000",
+        target: "http://127.0.0.1:5500",
         changeOrigin: true,
       },
     ],

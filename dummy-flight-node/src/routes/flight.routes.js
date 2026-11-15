@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+const { requireCustomerAuth } = require("../middleware/customerAuth");
 const {
   searchAirport,
   getFamousAirports,
@@ -27,11 +28,11 @@ router.get("/review-flight/:id", getReviewFlightData);
 router.put("/review-flight/:id", updateReviewFlightData);
 router.get("/booking/:identifier", getBookingDetails);
 router.post("/booking-details", getBookingDetails);
-router.get("/booking/:identifier/pdf", downloadBookingPdf);
-router.get("/download-ticket/:identifier", downloadBookingPdf);
-router.post("/download-ticket", downloadBookingPdf);
-router.post("/booking/:identifier/resend-email", resendBookingEmail);
-router.post("/resend-email", resendBookingEmail);
+router.get("/booking/:identifier/pdf", requireCustomerAuth, downloadBookingPdf);
+router.get("/download-ticket/:identifier", requireCustomerAuth, downloadBookingPdf);
+router.post("/download-ticket", requireCustomerAuth, downloadBookingPdf);
+router.post("/booking/:identifier/resend-email", requireCustomerAuth, resendBookingEmail);
+router.post("/resend-email", requireCustomerAuth, resendBookingEmail);
 
 // Stripe Payment Endpoints (Matching Dahrtours structure)
 router.post("/get-payment-secret", getPaymentSecretFn);

@@ -10,7 +10,6 @@ import StripeWrapper from "@components/stripe/StripeWrapper";
 import RazorpayWrapper from "@components/razorpay/RazorpayWrapper";
 import config from "@config";
 import CustomSelect from "@components/common/CustomSelect";
-import { useCustomerAuth } from "@context/CustomerAuthContext";
 import { trackAnalyticsEventOnce } from "../../analytics";
 
 const PREFIXES = ["Mr", "Mrs", "Mstr", "Miss"];
@@ -32,8 +31,6 @@ export default function Checkout() {
   const { reviewId: paramReviewId } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { loginCustomer } = useCustomerAuth();
-
   const reviewId = paramReviewId || searchParams.get("reviewId") || searchParams.get("id");
 
   const [loadingReview, setLoadingReview] = useState(!!reviewId);

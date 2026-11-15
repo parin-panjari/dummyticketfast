@@ -54,6 +54,21 @@
     "description": "Look up a DummyTicketFast order using its booking reference.",
     "indexable": false
   },
+  "/login": {
+    "title": "Sign In | DummyTicketFast",
+    "description": "Sign in securely to view your DummyTicketFast order history and travel documents.",
+    "indexable": false
+  },
+  "/register": {
+    "title": "Create an Account | DummyTicketFast",
+    "description": "Create a DummyTicketFast account to securely access your orders and travel documents.",
+    "indexable": false
+  },
+  "/account": {
+    "title": "My Account | DummyTicketFast",
+    "description": "View your DummyTicketFast order history and travel documents.",
+    "indexable": false
+  },
   "/booking/verify": {
     "title": "Verify Booking | DummyTicketFast",
     "description": "Look up a DummyTicketFast order using its booking reference.",

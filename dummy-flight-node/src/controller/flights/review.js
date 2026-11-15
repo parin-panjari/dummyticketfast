@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-const jwt = require("jsonwebtoken");
 const config = require("../../config");
 const FlightBookings = require("../../models/flights/flightReview");
 const User = require("../../models/user/user");
@@ -17,18 +16,6 @@ const VALID_PREFIX = ["Mr", "Mrs", "Ms", "Miss", "Master", "Dr"];
 const VALID_TYPE = ["adult", "child", "infant"];
 
 const productKeyForTrip = (tripType) => (tripType === "round" ? "roundtrip" : "oneway");
-
-/**
- * Sign customer JWT token for automated customer login upon booking.
- */
-const signCustomerToken = (user) => {
-    if (!user) return null;
-    return jwt.sign(
-        { sub: user._id.toString(), email: user.email, role: user.role || "user" },
-        config.jwtSecret,
-        { expiresIn: "30d" }
-    );
-};
 
 /**
  * Helper to link or create a guest user if first-time booking with this email.
@@ -165,17 +152,6 @@ const reviewFlightData = async (req, res) => {
                 infants,
                 tripType: searchData.tripType || "oneway",
             },
-            auth: user
-                ? {
-                      token: signCustomerToken(user),
-                      user: {
-                          id: user._id.toString(),
-                          email: user.email,
-                          isGuest: user.isGuest,
-                          role: user.role,
-                      },
-                  }
-                : null,
             createdAt: review.createdAt,
         };
         return success(res, responseData, "Flight data reviewed successfully", 200, {});
@@ -364,17 +340,6 @@ const updateReviewFlightData = async (req, res) => {
                 infants: review.infant,
                 tripType: review.flight?.tripType || "oneway",
             },
-            auth: user
-                ? {
-                      token: signCustomerToken(user),
-                      user: {
-                          id: user._id.toString(),
-                          email: user.email,
-                          isGuest: user.isGuest,
-                          role: user.role,
-                      },
-                  }
-                : null,
             createdAt: review.createdAt,
             updatedAt: review.updatedAt,
         };
@@ -423,7 +388,7 @@ const getBookingDetails = async (req, res) => {
             orConditions.push({ _id: trimmed });
         }
 
-        const booking = await FlightBookings.findOne({ $or: orConditions }).populate("userId", "name email isGuest");
+        const booking = await FlightBookings.findOne({ $or: orConditions });
         if (!booking) {
             return error(res, "Flight booking not found. Please verify your reference or PNR.", 404);
         }
@@ -456,23 +421,14 @@ const getBookingDetails = async (req, res) => {
             exchangeRateDate: booking.exchangeRateDate,
             exchangeRateSource: booking.exchangeRateSource,
             exchangeRateMarginPercent: booking.exchangeRateMarginPercent,
-            email: booking.email || booking.contactEmail || "",
-            isGuest: booking.isGuest,
-            user: booking.userId
-                ? {
-                      id: booking.userId._id,
-                      name: booking.userId.name,
-                      email: booking.userId.email,
-                      isGuest: booking.userId.isGuest,
-                  }
-                : null,
             flight: booking.flight,
             searchData: booking.searchData || {},
-            passengers: booking.passengers,
+            // Booking verification remains available by reference, but does
+            // not disclose traveller names or account/contact email publicly.
+            passengerCount: booking.passengerCount,
             adult: booking.adult,
             child: booking.child,
             infant: booking.infant,
-            transactionId: booking.transactionId,
             paymentMethod: booking.paymentMethod || "online",
             paidAt: booking.paidAt,
             createdAt: booking.createdAt,
@@ -523,6 +479,12 @@ const downloadBookingPdf = async (req, res) => {
         if (!booking) {
             return error(res, "Flight booking not found.", 404);
         }
+
+        const ownsBooking = req.user && (
+            String(booking.userId || "") === String(req.user._id) ||
+            String(booking.email || booking.contactEmail || "").toLowerCase() === String(req.user.email || "").toLowerCase()
+        );
+        if (!ownsBooking) return error(res, "This document is available only to the verified account that owns the order.", 403);
 
         if (booking.status !== "paid" && booking.status !== "confirmed") {
             return error(
@@ -582,6 +544,12 @@ const resendBookingEmail = async (req, res) => {
         if (!booking) {
             return error(res, "Flight booking not found.", 404);
         }
+
+        const ownsBooking = req.user && (
+            String(booking.userId || "") === String(req.user._id) ||
+            String(booking.email || booking.contactEmail || "").toLowerCase() === String(req.user.email || "").toLowerCase()
+        );
+        if (!ownsBooking) return error(res, "This action is available only to the verified account that owns the order.", 403);
 
         if (booking.status !== "paid" && booking.status !== "confirmed") {
             return error(

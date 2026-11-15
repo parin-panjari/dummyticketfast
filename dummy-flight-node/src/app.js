@@ -9,6 +9,10 @@ const logger = require("./config/logger");
 const routes = require("./routes");
 const { error } = require("./helper/ApiResponse");
 
+if (config.env === "production" && (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)) {
+  throw new Error("Production startup requires a strong JWT_SECRET of at least 32 characters.");
+}
+
 const app = express();
 
 app.use(helmet());

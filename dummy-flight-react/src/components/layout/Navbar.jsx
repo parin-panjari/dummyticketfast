@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import Logo from "@components/common/Logo";
 import VerifyBookingModal from "@components/common/VerifyBookingModal";
 import { CURRENCY_MARKETS, useCurrency } from "@context/CurrencyContext";
+import { useCustomerAuth } from "@context/CustomerAuthContext";
+import { logoutCustomerSession } from "@services/customer";
 
 const MAIN_LINKS = [
   { label: "Services", href: "/#services" },
@@ -19,26 +22,38 @@ const GUIDE_LINKS = [
 ];
 
 export default function Navbar() {
-  const { currency, currencies, loading, selectCurrency, useMyLocation } = useCurrency();
+  const { currency, currencies, loading, selectCurrency } = useCurrency();
+  const { customer, isAuthenticated, logoutCustomer } = useCustomerAuth();
   const [isVerifyOpen, setIsVerifyOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [guidesOpen, setGuidesOpen] = useState(false);
   const [mobileGuidesOpen, setMobileGuidesOpen] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const currencyRef = useRef(null);
   const guidesRef = useRef(null);
+  const accountRef = useRef(null);
   const closeMenu = () => setMobileOpen(false);
+  const handleLogout = async () => {
+    const token = localStorage.getItem("df_customer_token");
+    logoutCustomer();
+    if (token) logoutCustomerSession(token).catch(() => {});
+    setAccountOpen(false);
+    closeMenu();
+  };
 
   useEffect(() => {
     const closeOnOutsideClick = (event) => {
       if (!currencyRef.current?.contains(event.target)) setCurrencyOpen(false);
       if (!guidesRef.current?.contains(event.target)) setGuidesOpen(false);
+      if (!accountRef.current?.contains(event.target)) setAccountOpen(false);
     };
     const closeOnEscape = (event) => {
       if (event.key === "Escape") {
         setCurrencyOpen(false);
         setGuidesOpen(false);
         setMobileGuidesOpen(false);
+        setAccountOpen(false);
       }
     };
     document.addEventListener("pointerdown", closeOnOutsideClick);
@@ -66,7 +81,19 @@ export default function Navbar() {
                 {GUIDE_LINKS.map((item) => <a key={item.href} href={item.href} onClick={() => setGuidesOpen(false)}>{item.label}</a>)}
               </div>
             </div>
-            <a href="/#flight-search" className="fast-nav-cta">Book now</a>
+            {isAuthenticated ? (
+              <div className="fast-account-wrap" ref={accountRef}>
+                <button type="button" className="fast-account-trigger" aria-haspopup="menu" aria-expanded={accountOpen} onClick={() => setAccountOpen((open) => !open)}>
+                  <span className="fast-account-name">{customer?.name || "My account"}</span>
+                  <svg className="fast-account-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg>
+                </button>
+                {accountOpen && <div className="fast-account-dropdown" role="menu" aria-label="Account menu">
+                  <Link role="menuitem" to="/account" onClick={() => setAccountOpen(false)}>My account</Link>
+                  <Link role="menuitem" to="/my-bookings" onClick={() => setAccountOpen(false)}>Order history</Link>
+                  <button role="menuitem" type="button" onClick={handleLogout}>Sign out</button>
+                </div>}
+              </div>
+            ) : <Link to="/login" className="fast-nav-cta">Login</Link>}
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -113,18 +140,6 @@ export default function Navbar() {
                   })}
                 </div>
               )}
-              {currency && (
-                <button
-                  type="button"
-                  title="Use my location"
-                  aria-label="Reset currency to my location"
-                  disabled={loading}
-                  onClick={() => useMyLocation().catch(() => {})}
-                  className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-sm font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-[#102a43]"
-                >
-                  ↻
-                </button>
-              )}
             </div>
             <button
               type="button"
@@ -155,7 +170,13 @@ export default function Navbar() {
             <a href="/guides/" onClick={closeMenu}>Explore all guides</a>
             {GUIDE_LINKS.map((item) => <a key={item.href} href={item.href} onClick={closeMenu}>{item.label}</a>)}
           </div>}
-            <a href="/#flight-search" onClick={closeMenu}>Book now</a>
+            {isAuthenticated ? (
+              <>
+                <Link to="/account" onClick={closeMenu}>My account</Link>
+                <Link to="/my-bookings" onClick={closeMenu}>Order history</Link>
+                <button type="button" onClick={handleLogout}>Sign out</button>
+              </>
+            ) : <Link to="/login" onClick={closeMenu}>Login</Link>}
             <button type="button" onClick={() => { closeMenu(); setIsVerifyOpen(true); }}>Verify booking</button>
           </div>
         )}

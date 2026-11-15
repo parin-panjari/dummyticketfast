@@ -41,6 +41,13 @@ const userSchema = new mongoose.Schema(
             type: Date,
             default: Date.now,
         },
+        customerOtpHash: { type: String, default: null, select: false },
+        customerOtpExpiresAt: { type: Date, default: null, select: false },
+        customerOtpAttempts: { type: Number, default: 0, select: false },
+        customerOtpLastSentAt: { type: Date, default: null, select: false },
+        pendingCustomerName: { type: String, default: "", select: false },
+        lastLoginAt: { type: Date, default: null },
+        customerSessionVersion: { type: Number, default: 0, select: false },
     },
     { timestamps: true }
 );
