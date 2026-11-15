@@ -1,0 +1,25 @@
+# Dependencies and generated builds
+**/node_modules/
+**/dist/
+**/build/
+coverage/
+
+# Local configuration and credentials
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+
+# Local exports and backups
+**/backups/
+**/backup/
+*.bson
+*.dump
+*.archive
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.log

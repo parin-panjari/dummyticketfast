@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dummyticketfast.com/sitemap.xml

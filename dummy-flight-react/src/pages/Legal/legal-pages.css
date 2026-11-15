@@ -1,0 +1,20 @@
+.legal-page { min-height: 58vh; padding: 28px 0 76px; color: #102a43; background: #f6f8fb; font-family: "DM Sans", sans-serif; }
+.legal-page-container { width: min(100% - 42px, 960px); margin-inline: auto; }
+.legal-breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 24px; color: #8390a0; font-size: 12px; }
+.legal-breadcrumbs a { color: #536980; text-decoration: none; }
+.legal-breadcrumbs a:hover { color: #2675e8; }
+.legal-breadcrumbs [aria-current="page"] { color: #102a43; font-weight: 600; }
+.legal-document { padding: clamp(24px,5vw,58px); background: #fff; border: 1px solid #e3eaf2; border-radius: 18px; box-shadow: 0 12px 34px rgba(16,42,67,.055); }
+.legal-document-header { padding-bottom: 24px; margin-bottom: 28px; border-bottom: 1px solid #e8edf3; }
+.legal-eyebrow { color: #2675e8; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+.legal-document-header h1 { margin: 10px 0 8px; color: #102a43; font-family: "Outfit","DM Sans",sans-serif; font-size: clamp(34px,5vw,48px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; }
+.legal-document-header p { margin: 0; color: #75869a; font-size: 12px; }
+.legal-document-content { color: #42566d; font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.legal-document-content p { margin: 0 0 18px; }
+.legal-document-content h2 { margin: 34px 0 12px; color: #102a43; font-family: "Outfit","DM Sans",sans-serif; font-size: clamp(21px,3vw,26px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+.legal-document-content h3 { margin: 24px 0 10px; color: #183b5a; font-family: "Outfit","DM Sans",sans-serif; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.legal-document-content ul,.legal-document-content ol { display: grid; gap: 8px; padding-left: 23px; margin: 0 0 20px; }
+.legal-document-content li { padding-left: 3px; }
+.legal-document-content a { color: #175cae; text-decoration: underline; text-decoration-color: #b3cbe7; text-underline-offset: 3px; }
+.legal-document-content strong { color: #243e56; font-weight: 700; }
+@media (max-width: 600px) { .legal-page { padding: 20px 0 54px; } .legal-page-container { width: min(100% - 28px,960px); } .legal-document { padding: 21px 18px; border-radius: 14px; } .legal-document-content { font-size: 13px; line-height: 1.75; } }

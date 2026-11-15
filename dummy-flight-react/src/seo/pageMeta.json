@@ -1,0 +1,67 @@
+{
+  "/": {
+    "title": "DummyTicketFast | Flight Search for Visa Travel Planning",
+    "description": "Plan your visa travel with DummyTicketFast. Search flight routes and dates, compare available flight options, and review transparent service fees before checkout.",
+    "indexable": true
+  },
+  "/guides": {
+    "title": "Travel Guides | Visa Flight Planning Guides | DummyTicketFast",
+    "description": "Explore practical guides to flight itineraries, visa travel planning, onward travel, airline tickets, and booking references. Always confirm current requirements with the relevant authority.",
+    "indexable": true
+  },
+  "/about-us": {
+    "title": "About DummyTicketFast | Flight Search and Travel Planning",
+    "description": "Learn how DummyTicketFast helps travellers compare flight options, estimated fares, and service fees while planning visa travel.",
+    "indexable": true
+  },
+  "/contact-us": {
+    "title": "Contact DummyTicketFast | Customer Support",
+    "description": "Contact DummyTicketFast at info@dummyticketfast.com for questions about flight search, pricing, payments, or an order.",
+    "indexable": true
+  },
+  "/refund-policy": {
+    "title": "Refund and Cancellation Policy | DummyTicketFast",
+    "description": "Review DummyTicketFast refund and cancellation terms, including when to contact support about an order or payment issue.",
+    "indexable": true
+  },
+  "/terms-and-conditions": {
+    "title": "Terms & Conditions | DummyTicketFast",
+    "description": "Read the terms that apply to use of the DummyTicketFast website, flight search, orders, payments, and customer support.",
+    "indexable": true
+  },
+  "/privacy-policy": {
+    "title": "Privacy Policy | DummyTicketFast",
+    "description": "Learn how DummyTicketFast handles contact, travel, payment status, and website usage information.",
+    "indexable": true
+  },
+  "/flights": {
+    "title": "Search Flight Options | DummyTicketFast",
+    "description": "Search routes and travel dates, compare available flight options and estimated fares, and review the service fee before checkout.",
+    "indexable": false
+  },
+  "/flights/results": {
+    "title": "Flight Search Results | DummyTicketFast",
+    "description": "Review flight options and estimated fares for your selected search.",
+    "indexable": false
+  },
+  "/flights/checkout": {
+    "title": "Checkout | DummyTicketFast",
+    "description": "Review your order details and amount before payment.",
+    "indexable": false
+  },
+  "/verify-booking": {
+    "title": "Verify Booking | DummyTicketFast",
+    "description": "Look up a DummyTicketFast order using its booking reference.",
+    "indexable": false
+  },
+  "/booking/verify": {
+    "title": "Verify Booking | DummyTicketFast",
+    "description": "Look up a DummyTicketFast order using its booking reference.",
+    "indexable": false
+  },
+  "/my-bookings": {
+    "title": "My Bookings | DummyTicketFast",
+    "description": "View your DummyTicketFast orders.",
+    "indexable": false
+  }
+}
